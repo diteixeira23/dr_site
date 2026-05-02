@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Minha Conta | DR Cabeleireiros e Estética</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Segoe+UI&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .conta-grid {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 30px;
+    }
+
+    /* Perfil sidebar */
+    .perfil-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+      height: fit-content;
+    }
+    .perfil-foto {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: #DAA520;
+      margin: 0 auto 15px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2em; color: white; font-weight: bold;
+      overflow: hidden;
+    }
+    .perfil-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .perfil-nome { font-size: 1.2em; font-weight: bold; color: #333; margin-bottom: 5px; }
+    .perfil-email { font-size: 0.85em; color: #888; margin-bottom: 20px; }
+    .perfil-tel { font-size: 0.9em; color: #666; }
+
+    .btn-editar-perfil {
+      display: block; width: 100%;
+      padding: 10px; margin-top: 15px;
+      background: #f9f9f9; border: 2px solid #e0e0e0;
+      border-radius: 8px; color: #333;
+      cursor: pointer; font-size: 0.9em;
+      transition: all 0.2s;
+    }
+    .btn-editar-perfil:hover { border-color: #DAA520; color: #DAA520; }
+
+    .btn-logout-conta {
+      display: block; width: 100%;
+      padding: 10px; margin-top: 10px;
+      background: white; border: 2px solid #e0e0e0;
+      border-radius: 8px; color: #e74c3c;
+      cursor: pointer; font-size: 0.9em;
+      transition: all 0.2s;
+    }
+    .btn-logout-conta:hover { border-color: #e74c3c; background: #fff5f5; }
+
+    /* Conteúdo principal */
+    .conta-conteudo h2 {
+      font-family: 'Merriweather', serif;
+      color: #8B6914;
+      margin-bottom: 25px;
+      text-align: left;
+      font-size: 1.6em;
+    }
+
+    /* Nova marcação rápida */
+    .nova-marcacao-card {
+      background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      color: white;
+    }
+    .nova-marcacao-card h3 { color: #DAA520; margin-bottom: 20px; }
+    .marcacao-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .marcacao-form-grid .full { grid-column: 1 / -1; }
+    .marcacao-form-grid select,
+    .marcacao-form-grid input,
+    .marcacao-form-grid textarea {
+      width: 100%; padding: 11px 14px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px; color: white;
+      font-size: 0.95em;
+    }
+    .marcacao-form-grid select option { background: #333; color: white; }
+    .marcacao-form-grid select:focus,
+    .marcacao-form-grid input:focus,
+    .marcacao-form-grid textarea:focus { outline: none; border-color: #DAA520; }
+    .marcacao-form-grid textarea { min-height: 80px; resize: vertical; }
+    .btn-marcar {
+      margin-top: 15px;
+      background: #DAA520; color: white;
+      border: none; border-radius: 30px;
+      padding: 12px 35px; font-weight: bold;
+      cursor: pointer; font-size: 0.95em;
+      transition: all 0.3s;
+    }
+    .btn-marcar:hover { background: #c59520; transform: translateY(-1px); }
+    .marcacao-sucesso {
+      display: none;
+      background: rgba(39, 174, 96, 0.2);
+      border: 1px solid #27ae60;
+      color: #2ecc71;
+      padding: 12px; border-radius: 8px;
+      margin-top: 12px; text-align: center;
+    }
+
+    /* Histórico */
+    .historico-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+    .historico-card h3 { color: #8B6914; margin-bottom: 20px; font-family: 'Merriweather', serif; }
+
+    .marcacao-item {
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 12px;
+      border-left: 4px solid #ddd;
+      transition: transform 0.2s;
+    }
+    .marcacao-item:hover { transform: translateX(3px); }
+    .marcacao-item.pendente { border-left-color: #f39c12; }
+    .marcacao-item.confirmada { border-left-color: #27ae60; }
+    .marcacao-item.rejeitada { border-left-color: #e74c3c; }
+    .marcacao-item.cancelada { border-left-color: #aaa; }
+
+    .marcacao-servico { font-weight: bold; color: #333; font-size: 1em; margin-bottom: 6px; }
+    .marcacao-data { color: #666; font-size: 0.85em; margin-bottom: 6px; }
+    .marcacao-estado {
+      display: inline-block; padding: 3px 12px;
+      border-radius: 12px; font-size: 0.8em; font-weight: bold;
+    }
+    .estado-pendente { background: #fff3cd; color: #856404; }
+    .estado-confirmada { background: #d4edda; color: #155724; }
+    .estado-rejeitada { background: #f8d7da; color: #721c24; }
+    .estado-cancelada { background: #e9ecef; color: #6c757d; }
+    .marcacao-nota { font-size: 0.85em; color: #8B6914; margin-top: 8px; font-style: italic; }
+
+    .sem-historico { text-align: center; padding: 40px; color: #aaa; }
+    .sem-historico i { font-size: 2.5em; display: block; margin-bottom: 10px; }
+
+    @media (max-width: 768px) {
+      .conta-grid { grid-template-columns: 1fr; }
+      .marcacao-form-grid { grid-template-columns: 1fr; }
+      .marcacao-form-grid .full { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="imagens/logo-dr.png" alt="DR Cabeleireiros" class="header-logo">
+    <h1>DR Cabeleireiros e Estética</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="marcacoes.html">Marcações</a></li>
+        <li><a href="contactos.html">Contactos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="conta-grid">
+
+      <!-- Sidebar perfil -->
+      <aside>
+        <div class="perfil-card">
+          <div class="perfil-foto" id="perfilFoto">?</div>
+          <div class="perfil-nome" id="perfilNome">A carregar...</div>
+          <div class="perfil-email" id="perfilEmail"></div>
+          <div class="perfil-tel" id="perfilTel"></div>
+          <button class="btn-editar-perfil" onclick="editarPerfil()">
+            <i class="fas fa-edit"></i> Editar perfil
+          </button>
+          <button class="btn-logout-conta" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Terminar sessão
+          </button>
+        </div>
+      </aside>
+
+      <!-- Conteúdo -->
+      <div class="conta-conteudo">
+
+        <!-- Nova marcação -->
+        <div class="nova-marcacao-card">
+          <h3><i class="fas fa-plus-circle"></i> Nova Marcação</h3>
+          <div class="marcacao-form-grid">
+            <div>
+              <select id="servico">
+                <option value="">Selecionar serviço *</option>
+                <optgroup label="Cabeleireiro">
+                  <option value="Corte">Corte</option>
+                  <option value="Coloração">Coloração</option>
+                  <option value="Madeixas/Balayage">Madeixas/Balayage</option>
+                  <option value="Brushing">Brushing</option>
+                  <option value="Penteado">Penteado</option>
+                  <option value="Penteado de Noiva">Penteado de Noiva</option>
+                  <option value="Alisamento">Alisamento</option>
+                  <option value="Hidratação">Hidratação</option>
+                </optgroup>
+                <optgroup label="Estética">
+                  <option value="Epilação">Epilação</option>
+                  <option value="Pedicure">Pedicure</option>
+                  <option value="Maquilhagem">Maquilhagem</option>
+                  <option value="Limpeza de Pele">Limpeza de Pele</option>
+                  <option value="Permanente de Pestanas">Permanente de Pestanas</option>
+                </optgroup>
+                <optgroup label="Massagens">
+                  <option value="Massagem Terapêutica">Massagem Terapêutica</option>
+                  <option value="Massagem Relax">Massagem Relax</option>
+                  <option value="Pressoterapia">Pressoterapia</option>
+                </optgroup>
+                <optgroup label="Manicure">
+                  <option value="Manicure">Manicure</option>
+                  <option value="Verniz Gel">Verniz Gel</option>
+                  <option value="Gel/Extensões">Gel/Extensões</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <input type="date" id="data">
+            </div>
+            <div>
+              <select id="hora">
+                <option value="">Hora preferencial</option>
+                <option>09:30</option><option>10:00</option><option>10:30</option>
+                <option>11:00</option><option>11:30</option><option>12:00</option>
+                <option>14:00</option><option>14:30</option><option>15:00</option>
+                <option>15:30</option><option>16:00</option><option>16:30</option>
+                <option>17:00</option><option>17:30</option><option>18:00</option>
+              </select>
+            </div>
+            <div class="full">
+              <textarea id="observacoes" placeholder="Observações (opcional)..."></textarea>
+            </div>
+          </div>
+          <button class="btn-marcar" onclick="novaMaracao()">
+            <i class="fas fa-calendar-plus"></i> Enviar Pedido
+          </button>
+          <div class="marcacao-sucesso" id="marcacaoSucesso">
+            ✅ Marcação enviada! Receberá um email de confirmação em breve.
+          </div>
+        </div>
+
+        <!-- Histórico -->
+        <div class="historico-card">
+          <h3><i class="fas fa-history"></i> As Minhas Marcações</h3>
+          <div id="historicoLista">
+            <div style="text-align: center; color: #aaa;"><i class="fas fa-spinner fa-spin"></i> A carregar...</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Salão DR Cabeleireiros e Estética. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    let clienteAtual = null;
+
+    async function init() {
+      const res = await fetch('/auth/me');
+      const data = await res.json();
+      if (!data.autenticado) return window.location.href = '/login.html';
+
+      clienteAtual = data.cliente;
+      renderPerfil(clienteAtual);
+      carregarHistorico();
+
+      // Data mínima = hoje
+      document.getElementById('data').min = new Date().toISOString().split('T')[0];
+    }
+
+    function renderPerfil(c) {
+      const foto = document.getElementById('perfilFoto');
+      if (c.foto_url) {
+        foto.innerHTML = `<img src="${c.foto_url}" alt="${c.nome}">`;
+      } else {
+        foto.textContent = c.nome.charAt(0).toUpperCase();
+      }
+      document.getElementById('perfilNome').textContent = c.nome;
+      document.getElementById('perfilEmail').textContent = c.email;
+      document.getElementById('perfilTel').textContent = c.telefone ? '📞 ' + c.telefone : '';
+    }
+
+    async function carregarHistorico() {
+      const res = await fetch('/api/marcacoes/minhas');
+      const marcacoes = await res.json();
+      const lista = document.getElementById('historicoLista');
+
+      if (!marcacoes.length) {
+        lista.innerHTML = `<div class="sem-historico"><i class="fas fa-calendar"></i>Ainda não tem marcações.</div>`;
+        return;
+      }
+
+      lista.innerHTML = marcacoes.map(m => {
+        const data_fmt = m.data_preferencial
+          ? new Date(m.data_preferencial).toLocaleDateString('pt-PT')
+          : 'Data a definir';
+        const hora = m.hora_preferencial ? m.hora_preferencial.slice(0, 5) : '';
+        const criado = new Date(m.criado_em).toLocaleDateString('pt-PT');
+
+        return `
+          <div class="marcacao-item ${m.estado}">
+            <div class="marcacao-servico"><i class="fas fa-cut"></i> ${m.servico}</div>
+            <div class="marcacao-data">
+              <i class="fas fa-calendar"></i> ${data_fmt} ${hora ? '— ' + hora : ''}
+              &nbsp;·&nbsp; Pedido em ${criado}
+            </div>
+            <span class="marcacao-estado estado-${m.estado}">${m.estado.toUpperCase()}</span>
+            ${m.nota_admin ? `<div class="marcacao-nota">💬 "${m.nota_admin}"</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function novaMaracao() {
+      const servico = document.getElementById('servico').value;
+      if (!servico) return alert('Por favor selecione um serviço.');
+
+      const body = {
+        nome: clienteAtual.nome,
+        email: clienteAtual.email,
+        telefone: clienteAtual.telefone,
+        servico,
+        data_preferencial: document.getElementById('data').value || null,
+        hora_preferencial: document.getElementById('hora').value || null,
+        observacoes: document.getElementById('observacoes').value || null
+      };
+
+      const res = await fetch('/api/marcacoes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (res.ok) {
+        document.getElementById('marcacaoSucesso').style.display = 'block';
+        document.getElementById('servico').value = '';
+        document.getElementById('data').value = '';
+        document.getElementById('hora').value = '';
+        document.getElementById('observacoes').value = '';
+        setTimeout(() => {
+          document.getElementById('marcacaoSucesso').style.display = 'none';
+        }, 5000);
+        carregarHistorico();
+      } else {
+        alert('Erro ao enviar marcação. Tente novamente.');
+      }
+    }
+
+    function editarPerfil() {
+      const novoNome = prompt('Nome:', clienteAtual.nome);
+      if (!novoNome) return;
+      const novoTel = prompt('Telefone:', clienteAtual.telefone || '');
+
+      fetch('/api/perfil', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome: novoNome, telefone: novoTel })
+      }).then(r => r.json()).then(data => {
+        if (data.sucesso) {
+          clienteAtual = { ...clienteAtual, ...data.cliente };
+          renderPerfil(clienteAtual);
+        }
+      });
+    }
+
+    async function logout() {
+      await fetch('/auth/logout', { method: 'POST' });
+      window.location.href = '/index.html';
+    }
+
+    init();
+  </script>
+</body>
+</html>

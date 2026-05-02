@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Painel Admin | DR Cabeleireiros</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; }
+
+    /* LOGIN */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .login-box { background: #fff; border-radius: 16px; padding: 40px; width: 100%; max-width: 380px; box-shadow: 0 4px 30px rgba(0,0,0,0.1); text-align: center; }
+    .login-logo { font-size: 2em; font-weight: bold; color: #DAA520; margin-bottom: 4px; }
+    .login-sub { color: #888; font-size: 13px; margin-bottom: 28px; }
+    .login-input { width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 15px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .login-input:focus { outline: none; border-color: #DAA520; }
+    .login-btn { width: 100%; padding: 14px; background: #DAA520; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .login-btn:hover { background: #c59520; }
+    .login-erro { background: #f8d7da; color: #721c24; border-radius: 8px; padding: 10px; margin-bottom: 12px; font-size: 13px; display: none; }
+
+    /* DASHBOARD */
+    #dashboard { display: none; }
+    .topbar { background: #1a1a1a; color: white; padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
+    .topbar-logo { font-size: 1.4em; font-weight: bold; color: #DAA520; }
+    .topbar-title { font-size: 14px; color: #aaa; }
+    .topbar-sair { margin-left: auto; background: none; border: 1px solid #555; color: #aaa; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .topbar-sair:hover { border-color: #dc3545; color: #dc3545; }
+
+    .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; padding: 20px 24px; }
+    .stat-card { background: #fff; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
+    .stat-num { font-size: 2em; font-weight: 700; color: #DAA520; }
+    .stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+
+    .main-area { padding: 0 24px 40px; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+    .section-title { font-size: 1.2em; font-weight: 600; }
+    .filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filtro-btn { padding: 6px 16px; border-radius: 20px; border: 2px solid #e0e0e0; background: #fff; cursor: pointer; font-size: 13px; font-weight: 500; color: #888; transition: all 0.2s; }
+    .filtro-btn.active { border-color: #DAA520; color: #DAA520; background: #fffbf0; }
+
+    .marcacao-row { background: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 10px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .marcacao-row .info { flex: 1; min-width: 200px; }
+    .marcacao-row .info h4 { margin: 0 0 2px; font-size: 15px; }
+    .marcacao-row .info p { margin: 0; color: #888; font-size: 13px; }
+    .marcacao-row .detalhes { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .badge-pendente { background: #fff3cd; color: #856404; }
+    .badge-confirmada { background: #d4edda; color: #155724; }
+    .badge-rejeitada { background: #f8d7da; color: #721c24; }
+    .acoes { display: flex; gap: 8px; }
+    .btn-confirmar { background: #28a745; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; }
+    .btn-rejeitar { background: #dc3545; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; }
+    .btn-confirmar:hover { background: #218838; }
+    .btn-rejeitar:hover { background: #c82333; }
+    .empty-state { text-align: center; padding: 60px; color: #aaa; background: #fff; border-radius: 12px; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: #fff; border-radius: 16px; padding: 28px; width: 100%; max-width: 420px; }
+    .modal h3 { margin: 0 0 16px; }
+    .modal textarea { width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; resize: vertical; min-height: 100px; margin-bottom: 16px; }
+    .modal textarea:focus { outline: none; border-color: #DAA520; }
+    .modal-btns { display: flex; gap: 10px; justify-content: flex-end; }
+    .btn-cancel { background: none; border: 2px solid #e0e0e0; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+
+    .tabs-nav { display: flex; gap: 4px; margin-bottom: 20px; background: #fff; padding: 4px; border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); width: fit-content; }
+    .tab-nav-btn { padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; color: #888; border: none; background: none; }
+    .tab-nav-btn.active { background: #DAA520; color: #fff; }
+
+    .cliente-row { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 8px; display: flex; align-items: center; gap: 16px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .cliente-avatar { width: 40px; height: 40px; border-radius: 50%; background: #DAA520; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; flex-shrink: 0; }
+    .cliente-info { flex: 1; }
+    .cliente-info h4 { margin: 0 0 2px; font-size: 14px; }
+    .cliente-info p { margin: 0; font-size: 12px; color: #888; }
+    .cliente-stats { text-align: right; font-size: 12px; color: #888; }
+    .cliente-stats strong { display: block; font-size: 18px; color: #DAA520; font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .main-area { padding: 0 12px 40px; }
+      .marcacao-row { flex-direction: column; align-items: flex-start; }
+      .marcacao-row .detalhes { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN ADMIN -->
+<div class="login-wrap" id="login-wrap">
+  <div class="login-box">
+    <div class="login-logo">DR</div>
+    <div class="login-sub">Painel de Administração</div>
+    <div class="login-erro" id="login-erro"></div>
+    <input class="login-input" type="email" id="admin-email" placeholder="Email de admin">
+    <input class="login-input" type="password" id="admin-password" placeholder="Password">
+    <button class="login-btn" onclick="fazerLoginAdmin()">Entrar</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="topbar">
+    <div class="topbar-logo">DR</div>
+    <div class="topbar-title">Cabeleireiros e Estética — Admin</div>
+    <button class="topbar-sair" onclick="sair()"><i class="fas fa-sign-out-alt"></i> Sair</button>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-num" id="stat-pendentes">0</div><div class="stat-label">Pendentes</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-confirmadas">0</div><div class="stat-label">Confirmadas</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-label">Total marcações</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-clientes">0</div><div class="stat-label">Clientes</div></div>
+  </div>
+
+  <div class="main-area">
+    <div class="tabs-nav">
+      <button class="tab-nav-btn active" onclick="trocarSecao('marcacoes')"><i class="fas fa-calendar-check"></i> Marcações</button>
+      <button class="tab-nav-btn" onclick="trocarSecao('clientes')"><i class="fas fa-users"></i> Clientes</button>
+    </div>
+
+    <!-- MARCAÇÕES -->
+    <div id="secao-marcacoes">
+      <div class="section-header">
+        <div class="section-title">Marcações</div>
+        <div class="filtros">
+          <button class="filtro-btn active" onclick="filtrar('todos', this)">Todos</button>
+          <button class="filtro-btn" onclick="filtrar('pendente', this)">Pendentes</button>
+          <button class="filtro-btn" onclick="filtrar('confirmada', this)">Confirmadas</button>
+          <button class="filtro-btn" onclick="filtrar('rejeitada', this)">Rejeitadas</button>
+        </div>
+      </div>
+      <div id="lista-admin"></div>
+    </div>
+
+    <!-- CLIENTES -->
+    <div id="secao-clientes" style="display:none;">
+      <div class="section-header">
+        <div class="section-title">Clientes registados</div>
+      </div>
+      <div id="lista-clientes"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REJEITAR -->
+<div class="modal-overlay" id="modal-rejeitar">
+  <div class="modal">
+    <h3>Rejeitar marcação</h3>
+    <p style="color:#888;font-size:14px;margin-bottom:12px;">Motivo (opcional — será enviado ao cliente):</p>
+    <textarea id="motivo-rejeicao" placeholder="Ex: Não temos disponibilidade nessa data. Por favor contacte-nos para reagendar."></textarea>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+      <button class="btn-rejeitar" onclick="confirmarRejeicao()">Rejeitar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let adminToken = localStorage.getItem('dr_admin_token');
+  let todasMarcacoes = [];
+  let marcacaoParaRejeitar = null;
+  let filtroAtivo = 'todos';
+
+  if (adminToken) mostrarDashboard();
+
+  async function fazerLoginAdmin() {
+    const email = document.getElementById('admin-email').value;
+    const password = document.getElementById('admin-password').value;
+    const erroEl = document.getElementById('login-erro');
+    erroEl.style.display = 'none';
+
+    try {
+      const res = await fetch('/auth/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) { erroEl.style.display = 'block'; erroEl.textContent = data.erro; return; }
+      adminToken = data.token;
+      localStorage.setItem('dr_admin_token', adminToken);
+      mostrarDashboard();
+    } catch {
+      erroEl.style.display = 'block';
+      erroEl.textContent = 'Erro de ligação.';
+    }
+  }
+
+  function mostrarDashboard() {
+    document.getElementById('login-wrap').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    carregarMarcacoes();
+    carregarClientes();
+  }
+
+  async function carregarMarcacoes() {
+    try {
+      const res = await fetch('/api/admin/marcacoes', { headers: { 'Authorization': 'Bearer ' + adminToken } });
+      if (res.status === 401) { sair(); return; }
+      todasMarcacoes = await res.json();
+
+      document.getElementById('stat-total').textContent = todasMarcacoes.length;
+      document.getElementById('stat-pendentes').textContent = todasMarcacoes.filter(m => m.estado === 'pendente').length;
+      document.getElementById('stat-confirmadas').textContent = todasMarcacoes.filter(m => m.estado === 'confirmada').length;
+
+      renderizarMarcacoes();
+    } catch { console.error('Erro ao carregar marcações'); }
+  }
+
+  function renderizarMarcacoes() {
+    const lista = document.getElementById('lista-admin');
+    const filtradas = filtroAtivo === 'todos' ? todasMarcacoes : todasMarcacoes.filter(m => m.estado === filtroAtivo);
+
+    if (filtradas.length === 0) {
+      lista.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-times" style="font-size:2em;margin-bottom:12px;display:block;"></i><p>Sem marcações nesta categoria.</p></div>';
+      return;
+    }
+
+    lista.innerHTML = filtradas.map(m => {
+      const data = m.data ? new Date(m.data).toLocaleDateString('pt-PT') : '—';
+      const hora = m.hora ? m.hora.slice(0,5) : '—';
+      const acoesHTML = m.estado === 'pendente' ? `
+        <div class="acoes">
+          <button class="btn-confirmar" onclick="confirmar(${m.id})"><i class="fas fa-check"></i> Confirmar</button>
+          <button class="btn-rejeitar" onclick="abrirModalRejeitar(${m.id})"><i class="fas fa-times"></i> Rejeitar</button>
+        </div>` : '';
+
+      return `
+      <div class="marcacao-row">
+        <div class="info">
+          <h4>${m.nome}</h4>
+          <p><i class="fas fa-scissors" style="color:#DAA520;margin-right:4px;"></i>${m.servico}</p>
+          <p style="margin-top:4px;"><i class="fas fa-phone" style="color:#DAA520;margin-right:4px;"></i>${m.telefone} &nbsp;|&nbsp; <i class="fas fa-envelope" style="color:#DAA520;margin-right:4px;"></i>${m.email}</p>
+          ${m.observacoes ? `<p style="margin-top:4px;font-style:italic;color:#aaa;">"${m.observacoes}"</p>` : ''}
+        </div>
+        <div class="detalhes">
+          <span class="badge badge-${m.estado}">${m.estado.charAt(0).toUpperCase() + m.estado.slice(1)}</span>
+          <span style="font-size:13px;color:#888;">${data} às ${hora}</span>
+          <span style="font-size:11px;color:#ccc;">Pedido: ${new Date(m.criado_em).toLocaleDateString('pt-PT')}</span>
+          ${acoesHTML}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  async function confirmar(id) {
+    try {
+      await fetch(`/api/admin/marcacoes/${id}/confirmar`, { method: 'POST', headers: { 'Authorization': 'Bearer ' + adminToken } });
+      carregarMarcacoes();
+    } catch { alert('Erro ao confirmar.'); }
+  }
+
+  function abrirModalRejeitar(id) {
+    marcacaoParaRejeitar = id;
+    document.getElementById('motivo-rejeicao').value = '';
+    document.getElementById('modal-rejeitar').classList.add('open');
+  }
+
+  function fecharModal() {
+    document.getElementById('modal-rejeitar').classList.remove('open');
+    marcacaoParaRejeitar = null;
+  }
+
+  async function confirmarRejeicao() {
+    const motivo = document.getElementById('motivo-rejeicao').value;
+    try {
+      await fetch(`/api/admin/marcacoes/${marcacaoParaRejeitar}/rejeitar`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + adminToken },
+        body: JSON.stringify({ motivo })
+      });
+      fecharModal();
+      carregarMarcacoes();
+    } catch { alert('Erro ao rejeitar.'); }
+  }
+
+  async function carregarClientes() {
+    try {
+      const res = await fetch('/api/admin/clientes', { headers: { 'Authorization': 'Bearer ' + adminToken } });
+      const clientes = await res.json();
+      document.getElementById('stat-clientes').textContent = clientes.length;
+
+      const lista = document.getElementById('lista-clientes');
+      if (clientes.length === 0) { lista.innerHTML = '<div class="empty-state"><p>Sem clientes registados.</p></div>'; return; }
+
+      lista.innerHTML = clientes.map(c => `
+        <div class="cliente-row">
+          <div class="cliente-avatar">${c.nome.charAt(0).toUpperCase()}</div>
+          <div class="cliente-info">
+            <h4>${c.nome}</h4>
+            <p>${c.email} ${c.telefone ? '· ' + c.telefone : ''}</p>
+            <p>Cliente desde ${new Date(c.criado_em).toLocaleDateString('pt-PT')}</p>
+          </div>
+          <div class="cliente-stats">
+            <strong>${c.total_marcacoes}</strong>
+            marcações
+          </div>
+        </div>`).join('');
+    } catch { console.error('Erro ao carregar clientes'); }
+  }
+
+  function filtrar(estado, btn) {
+    filtroAtivo = estado;
+    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderizarMarcacoes();
+  }
+
+  function trocarSecao(secao) {
+    document.querySelectorAll('.tab-nav-btn').forEach((b, i) => b.classList.toggle('active', (i === 0) === (secao === 'marcacoes')));
+    document.getElementById('secao-marcacoes').style.display = secao === 'marcacoes' ? 'block' : 'none';
+    document.getElementById('secao-clientes').style.display = secao === 'clientes' ? 'block' : 'none';
+  }
+
+  function sair() {
+    localStorage.removeItem('dr_admin_token');
+    window.location.reload();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('login-wrap').style.display !== 'none') fazerLoginAdmin(); });
+  document.getElementById('modal-rejeitar').addEventListener('click', e => { if (e.target === e.currentTarget) fecharModal(); });
+
+  // Atualizar automaticamente a cada 60 segundos
+  setInterval(() => { if (adminToken) carregarMarcacoes(); }, 60000);
+</script>
+</body>
+</html>

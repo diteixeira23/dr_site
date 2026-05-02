@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcações | DR Cabeleireiros e Estética</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Segoe+UI&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <img src="../imagens/logo-dr.png" alt="DR Cabeleireiros e Estética" class="header-logo">
+    <h1>DR Cabeleireiros e Estética</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="marcacoes.html">Marcações</a></li>
+        <li><a href="contactos.html">Contactos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Marque a sua visita</h2>
+
+    <div class="contactos-directos">
+      <h3>Preferência de contacto direto?</h3>
+      <p style="margin-bottom: 20px; color: #666;">Pode contactar-nos diretamente através de:</p>
+      <div class="contactos-btns">
+        <a href="tel:239095865" class="contact-btn">
+          <i class="fas fa-phone-alt"></i>
+          239 095 865
+        </a>
+        <a href="tel:910558510" class="contact-btn">
+          <i class="fas fa-phone-alt"></i>
+          910 558 510
+        </a>
+        <!-- Descomentar quando tiver WhatsApp -->
+        <!--
+        <a href="https://wa.me/351239095865" class="contact-btn" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+          WhatsApp
+        </a>
+        -->
+        <a href="https://www.facebook.com/drcabeleireiros.estetica/?locale=pt_BR" class="contact-btn" target="_blank">
+          <i class="fab fa-facebook"></i>
+          Facebook
+        </a>
+        <a href="https://www.instagram.com/drcabeleireiro/" class="contact-btn" target="_blank">
+          <i class="fab fa-instagram"></i>
+          Instagram
+        </a>
+      </div>
+    </div>
+
+    <div class="marcacoes-container">
+      <form id="formMarcacao" method="POST">
+        
+        <div class="form-group">
+          <label for="nome">Nome Completo *</label>
+          <input type="text" id="nome" name="nome" required placeholder="O seu nome">
+        </div>
+
+        <div class="form-group">
+          <label for="telefone">Telefone *</label>
+          <input type="tel" id="telefone" name="telefone" required placeholder="9XX XXX XXX">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com">
+        </div>
+
+        <div class="form-group">
+          <label for="servico">Serviço Pretendido *</label>
+          <select id="servico" name="servico" required>
+            <option value="">Selecione um serviço</option>
+            <optgroup label="Cabeleireiro">
+              <option value="corte">Corte</option>
+              <option value="coloracao">Coloração</option>
+              <option value="madeixas">Madeixas/Balayage</option>
+              <option value="brushing">Brushing</option>
+              <option value="penteado">Penteado</option>
+              <option value="penteado-noiva">Penteado de Noiva</option>
+              <option value="alisamento">Alisamento</option>
+              <option value="hidratacao">Hidratação</option>
+            </optgroup>
+            <optgroup label="Estética">
+              <option value="epilacao">Epilação</option>
+              <option value="pedicure">Pedicure</option>
+              <option value="maquilhagem">Maquilhagem</option>
+              <option value="maquilhagem-noiva">Maquilhagem de Noiva</option>
+              <option value="limpeza-pele">Limpeza de Pele</option>
+              <option value="permanente-pestanas">Permanente de Pestanas</option>
+            </optgroup>
+            <optgroup label="Massagens">
+              <option value="massagem-terapeutica">Massagem Terapêutica</option>
+              <option value="massagem-relax">Massagem Relax</option>
+              <option value="pressoterapia">Pressoterapia</option>
+              <option value="reflexologia">Reflexologia Podal</option>
+            </optgroup>
+            <optgroup label="Manicure">
+              <option value="manicure">Manicure</option>
+              <option value="verniz-gel">Verniz Gel</option>
+              <option value="gel">Gel/Extensões</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="data">Data Preferencial</label>
+          <input type="date" id="data" name="data">
+        </div>
+
+        <div class="form-group">
+          <label for="hora">Hora Preferencial</label>
+          <select id="hora" name="hora">
+            <option value="">Selecione uma hora</option>
+            <option value="09:30">09:30</option>
+            <option value="10:00">10:00</option>
+            <option value="10:30">10:30</option>
+            <option value="11:00">11:00</option>
+            <option value="11:30">11:30</option>
+            <option value="12:00">12:00</option>
+            <option value="12:30">12:30</option>
+            <option value="14:00">14:00</option>
+            <option value="14:30">14:30</option>
+            <option value="15:00">15:00</option>
+            <option value="15:30">15:30</option>
+            <option value="16:00">16:00</option>
+            <option value="16:30">16:30</option>
+            <option value="17:00">17:00</option>
+            <option value="17:30">17:30</option>
+            <option value="18:00">18:00</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes" name="observacoes" placeholder="Alguma informação adicional que queira partilhar?"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="btnSubmit">Enviar Pedido de Marcação</button>
+        
+        <div id="mensagemStatus" style="display: none; margin-top: 20px; padding: 15px; border-radius: 8px; text-align: center;"></div>
+      </form>
+
+      <div style="background: #fff9e6; padding: 20px; border-radius: 10px; margin-top: 30px; border-left: 4px solid #DAA520;">
+        <p style="margin: 0; color: #666;">
+          <strong style="color: #8B6914;">Nota:</strong> Este formulário envia um pedido de marcação. Entraremos em contacto para confirmar a disponibilidade e agendar o serviço.
+        </p>
+      </div>
+
+      <div class="info-horario" style="margin-top: 40px;">
+        <h3><i class="fas fa-clock"></i> Horário de Funcionamento</h3>
+        <ul class="horario-lista">
+          <li>
+            <span class="dia">Segunda-feira</span>
+            <span class="horas fechado">FECHADO</span>
+          </li>
+          <li>
+            <span class="dia">Terça a Sexta</span>
+            <span class="horas">09:30 - 19:00</span>
+          </li>
+          <li>
+            <span class="dia">Sábado</span>
+            <span class="horas">09:00 - 17:00</span>
+          </li>
+          <li>
+            <span class="dia">Domingo</span>
+            <span class="horas fechado">FECHADO</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Salão DR Cabeleireiros e Estética. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="../JS/script.js"></script>
+  <script>
+    // *** COLOCA AQUI O TEU URL DO GOOGLE APPS SCRIPT ***
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzECuJrx77LvRTMse6aAYaUUtTbOddZGTTUlmeXft_5gJe6EGQ2ZexSUY5j3biDb07V/exec';
+
+    // Validação e envio do formulário
+    document.getElementById('formMarcacao').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const btnSubmit = document.getElementById('btnSubmit');
+      const mensagemStatus = document.getElementById('mensagemStatus');
+      
+      // Desativa o botão durante o envio
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'A enviar...';
+      
+      // Recolhe os dados do formulário
+      const formData = new FormData(this);
+      
+      // Envia para o Google Sheets
+      // Envia para o Google Sheets
+console.log('A enviar para:', GOOGLE_SCRIPT_URL);
+console.log('Dados do formulário:', Object.fromEntries(formData));
+
+fetch(GOOGLE_SCRIPT_URL, {
+  method: 'POST',
+  body: formData
+})
+      .then(response => {
+  console.log('Resposta completa:', response);
+  return response.text();
+})
+.then(data => {
+  console.log('Dados recebidos:', data);
+  // Sucesso
+  mensagemStatus.style.display = 'block';
+        mensagemStatus.style.backgroundColor = '#d4edda';
+        mensagemStatus.style.color = '#155724';
+        mensagemStatus.style.border = '1px solid #c3e6cb';
+        mensagemStatus.textContent = '✓ Marcação enviada com sucesso! Entraremos em contacto em breve.';
+        
+        // Limpa o formulário
+        document.getElementById('formMarcacao').reset();
+        
+        // Reativa o botão
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Enviar Pedido de Marcação';
+        
+        // Esconde a mensagem após 5 segundos
+        setTimeout(() => {
+          mensagemStatus.style.display = 'none';
+        }, 5000);
+      })
+      .catch(error => {
+        // Erro
+        console.error('Erro:', error);
+        mensagemStatus.style.display = 'block';
+        mensagemStatus.style.backgroundColor = '#f8d7da';
+        mensagemStatus.style.color = '#721c24';
+        mensagemStatus.style.border = '1px solid #f5c6cb';
+        mensagemStatus.textContent = '✗ Erro ao enviar. Por favor, contacte-nos diretamente por telefone.';
+        
+        // Reativa o botão
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Enviar Pedido de Marcação';
+      });
+    });
+
+    // Define data mínima como hoje
+    const inputData = document.getElementById('data');
+    const hoje = new Date().toISOString().split('T')[0];
+    inputData.setAttribute('min', hoje);
+  </script>
+</body>
+</html>

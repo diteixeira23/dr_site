@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Minha Conta | DR Cabeleireiros e Estética</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .conta-container { max-width: 800px; margin: 40px auto; padding: 0 20px 60px; }
+    .perfil-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); padding: 28px; margin-bottom: 30px; display: flex; align-items: center; gap: 20px; }
+    .avatar { width: 60px; height: 60px; border-radius: 50%; background: #DAA520; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: white; flex-shrink: 0; }
+    .perfil-info h3 { margin: 0 0 4px; font-size: 1.2em; color: #333; }
+    .perfil-info p { margin: 0; color: #888; font-size: 14px; }
+    .sair-btn { margin-left: auto; background: none; border: 2px solid #e0e0e0; padding: 8px 16px; border-radius: 8px; cursor: pointer; color: #666; font-size: 13px; transition: all 0.2s; }
+    .sair-btn:hover { border-color: #dc3545; color: #dc3545; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 24px; background: #f5f5f5; padding: 4px; border-radius: 10px; }
+    .tab { flex: 1; padding: 10px; text-align: center; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; color: #888; transition: all 0.2s; }
+    .tab.active { background: #fff; color: #DAA520; box-shadow: 0 1px 6px rgba(0,0,0,0.1); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .marcacao-card { background: #fff; border-radius: 12px; border: 1px solid #eee; padding: 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .marcacao-info h4 { margin: 0 0 4px; color: #333; }
+    .marcacao-info p { margin: 0; color: #888; font-size: 13px; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .badge-pendente { background: #fff3cd; color: #856404; }
+    .badge-confirmada { background: #d4edda; color: #155724; }
+    .badge-rejeitada { background: #f8d7da; color: #721c24; }
+    .empty-state { text-align: center; padding: 60px 20px; color: #aaa; }
+    .empty-state i { font-size: 3em; margin-bottom: 16px; display: block; }
+    .nova-marcacao-form { background: #fff; border-radius: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); padding: 28px; }
+    .sucesso-msg { background: #d4edda; color: #155724; border-radius: 8px; padding: 16px; margin-bottom: 20px; display: none; text-align: center; }
+    .erro-msg { background: #f8d7da; color: #721c24; border-radius: 8px; padding: 16px; margin-bottom: 20px; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="imagens/logo-dr.png" alt="DR" class="header-logo">
+    <h1>DR Cabeleireiros e Estética</h1>
+    <nav><ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="servicos.html">Serviços</a></li>
+      <li><a href="marcacoes.html">Marcações</a></li>
+      <li><a href="contactos.html">Contactos</a></li>
+    </ul></nav>
+  </header>
+
+  <main>
+    <div class="conta-container">
+      <div class="perfil-card">
+        <div class="avatar" id="avatar-iniciais">?</div>
+        <div class="perfil-info">
+          <h3 id="perfil-nome">A carregar...</h3>
+          <p id="perfil-email"></p>
+          <p id="perfil-telefone"></p>
+        </div>
+        <button class="sair-btn" onclick="sair()"><i class="fas fa-sign-out-alt"></i> Sair</button>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="trocarTab('historico')"><i class="fas fa-history"></i> Histórico</div>
+        <div class="tab" onclick="trocarTab('nova')"><i class="fas fa-plus"></i> Nova Marcação</div>
+      </div>
+
+      <!-- HISTÓRICO -->
+      <div id="tab-historico" class="tab-content active">
+        <div id="lista-marcacoes">
+          <div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>A carregar...</p></div>
+        </div>
+      </div>
+
+      <!-- NOVA MARCAÇÃO -->
+      <div id="tab-nova" class="tab-content">
+        <div class="nova-marcacao-form">
+          <div class="sucesso-msg" id="sucesso-nova">✓ Marcação enviada com sucesso! Entraremos em contacto em breve.</div>
+          <div class="erro-msg" id="erro-nova"></div>
+          <div class="form-group">
+            <label>Serviço Pretendido *</label>
+            <select id="nova-servico" required>
+              <option value="">Selecione um serviço</option>
+              <optgroup label="Cabeleireiro">
+                <option>Corte</option><option>Coloração</option><option>Madeixas/Balayage</option>
+                <option>Brushing</option><option>Penteado</option><option>Penteado de Noiva</option>
+                <option>Alisamento</option><option>Hidratação</option>
+              </optgroup>
+              <optgroup label="Estética">
+                <option>Epilação</option><option>Pedicure</option><option>Maquilhagem</option>
+                <option>Maquilhagem de Noiva</option><option>Limpeza de Pele</option><option>Permanente de Pestanas</option>
+              </optgroup>
+              <optgroup label="Massagens">
+                <option>Massagem Terapêutica</option><option>Massagem Relax</option>
+                <option>Pressoterapia</option><option>Reflexologia Podal</option>
+              </optgroup>
+              <optgroup label="Manicure">
+                <option>Manicure</option><option>Verniz Gel</option><option>Gel/Extensões</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Data Preferencial</label>
+            <input type="date" id="nova-data">
+          </div>
+          <div class="form-group">
+            <label>Hora Preferencial</label>
+            <select id="nova-hora">
+              <option value="">Selecione uma hora</option>
+              <option>09:30</option><option>10:00</option><option>10:30</option>
+              <option>11:00</option><option>11:30</option><option>12:00</option>
+              <option>14:00</option><option>14:30</option><option>15:00</option>
+              <option>15:30</option><option>16:00</option><option>16:30</option>
+              <option>17:00</option><option>17:30</option><option>18:00</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Observações</label>
+            <textarea id="nova-obs" placeholder="Alguma informação adicional?"></textarea>
+          </div>
+          <button class="submit-btn" onclick="submeterMarcacao()">Enviar Pedido</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer><p>&copy; 2025 Salão DR Cabeleireiros e Estética. Todos os direitos reservados.</p></footer>
+
+  <script>
+    const token = localStorage.getItem('dr_token') || new URLSearchParams(window.location.search).get('token');
+    if (!token) window.location.href = '/login.html';
+    if (token) localStorage.setItem('dr_token', token);
+
+    let perfil = null;
+
+    async function carregarPerfil() {
+      try {
+        const res = await fetch('/api/perfil', { headers: { 'Authorization': 'Bearer ' + token } });
+        if (!res.ok) { sair(); return; }
+        perfil = await res.json();
+        document.getElementById('perfil-nome').textContent = perfil.nome;
+        document.getElementById('perfil-email').textContent = perfil.email;
+        document.getElementById('perfil-telefone').textContent = perfil.telefone || '';
+        document.getElementById('avatar-iniciais').textContent = perfil.nome.charAt(0).toUpperCase();
+      } catch { sair(); }
+    }
+
+    async function carregarHistorico() {
+      try {
+        const res = await fetch('/api/minhas-marcacoes', { headers: { 'Authorization': 'Bearer ' + token } });
+        const marcacoes = await res.json();
+        const lista = document.getElementById('lista-marcacoes');
+
+        if (marcacoes.length === 0) {
+          lista.innerHTML = `<div class="empty-state"><i class="fas fa-calendar-times"></i><p>Ainda não tem marcações.<br>Faça a sua primeira marcação!</p><button class="cta-button" onclick="trocarTab('nova')" style="margin-top:20px;">Nova marcação</button></div>`;
+          return;
+        }
+
+        lista.innerHTML = marcacoes.map(m => {
+          const data = m.data ? new Date(m.data).toLocaleDateString('pt-PT') : '—';
+          const hora = m.hora ? m.hora.slice(0,5) : '—';
+          return `
+          <div class="marcacao-card">
+            <div class="marcacao-info">
+              <h4>${m.servico}</h4>
+              <p><i class="fas fa-calendar" style="color:#DAA520;margin-right:6px;"></i>${data} às ${hora}</p>
+              <p style="margin-top:4px;color:#aaa;font-size:12px;">Pedido em ${new Date(m.criado_em).toLocaleDateString('pt-PT')}</p>
+            </div>
+            <span class="badge badge-${m.estado}">${m.estado.charAt(0).toUpperCase() + m.estado.slice(1)}</span>
+          </div>`;
+        }).join('');
+      } catch {
+        document.getElementById('lista-marcacoes').innerHTML = '<p style="color:red;text-align:center;">Erro ao carregar marcações.</p>';
+      }
+    }
+
+    async function submeterMarcacao() {
+      const servico = document.getElementById('nova-servico').value;
+      const erroEl = document.getElementById('erro-nova');
+      const sucessoEl = document.getElementById('sucesso-nova');
+      erroEl.style.display = 'none'; sucessoEl.style.display = 'none';
+
+      if (!servico) { erroEl.style.display = 'block'; erroEl.textContent = 'Por favor selecione um serviço.'; return; }
+
+      try {
+        const res = await fetch('/api/marcacoes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: JSON.stringify({
+            nome: perfil.nome,
+            email: perfil.email,
+            telefone: perfil.telefone,
+            servico,
+            data: document.getElementById('nova-data').value,
+            hora: document.getElementById('nova-hora').value,
+            observacoes: document.getElementById('nova-obs').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) { erroEl.style.display = 'block'; erroEl.textContent = data.erro; return; }
+        sucessoEl.style.display = 'block';
+        document.getElementById('nova-servico').value = '';
+        document.getElementById('nova-data').value = '';
+        document.getElementById('nova-hora').value = '';
+        document.getElementById('nova-obs').value = '';
+        setTimeout(() => { trocarTab('historico'); carregarHistorico(); }, 2000);
+      } catch {
+        erroEl.style.display = 'block';
+        erroEl.textContent = 'Erro de ligação. Tente novamente.';
+      }
+    }
+
+    function trocarTab(tab) {
+      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', (i === 0) === (tab === 'historico')));
+      document.getElementById('tab-historico').classList.toggle('active', tab === 'historico');
+      document.getElementById('tab-nova').classList.toggle('active', tab === 'nova');
+    }
+
+    function sair() {
+      localStorage.removeItem('dr_token');
+      window.location.href = '/login.html';
+    }
+
+    const inputData = document.getElementById('nova-data');
+    inputData.setAttribute('min', new Date().toISOString().split('T')[0]);
+
+    carregarPerfil();
+    carregarHistorico();
+  </script>
+</body>
+</html>

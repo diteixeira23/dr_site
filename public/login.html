@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Entrar | DR Cabeleireiros e Estética</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-container { max-width: 440px; margin: 60px auto; padding: 0 20px 60px; }
+    .auth-box { background: #fff; border-radius: 16px; box-shadow: 0 4px 30px rgba(0,0,0,0.1); overflow: hidden; }
+    .auth-tabs { display: flex; }
+    .auth-tab { flex: 1; padding: 16px; text-align: center; font-weight: 600; cursor: pointer; border-bottom: 3px solid #e0e0e0; color: #999; transition: all 0.2s; background: #f9f9f9; }
+    .auth-tab.active { border-bottom-color: #DAA520; color: #DAA520; background: #fff; }
+    .auth-form { padding: 28px; display: none; }
+    .auth-form.active { display: block; }
+    .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; background: #fff; font-size: 15px; font-weight: 500; cursor: pointer; margin-bottom: 20px; transition: all 0.2s; text-decoration: none; color: #333; }
+    .google-btn:hover { border-color: #DAA520; background: #fffbf0; }
+    .google-btn img { width: 20px; }
+    .separator { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: #aaa; font-size: 13px; }
+    .separator::before, .separator::after { content: ''; flex: 1; height: 1px; background: #e0e0e0; }
+    .erro-msg { background: #f8d7da; color: #721c24; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 14px; display: none; }
+    .sucesso-msg { background: #d4edda; color: #155724; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="imagens/logo-dr.png" alt="DR" class="header-logo">
+    <h1>DR Cabeleireiros e Estética</h1>
+    <nav><ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="servicos.html">Serviços</a></li>
+      <li><a href="marcacoes.html">Marcações</a></li>
+      <li><a href="contactos.html">Contactos</a></li>
+    </ul></nav>
+  </header>
+
+  <main>
+    <div class="auth-container">
+      <div class="auth-box">
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="trocarTab('login')">Entrar</div>
+          <div class="auth-tab" onclick="trocarTab('registo')">Criar conta</div>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="form-login" class="auth-form active">
+          <a href="/auth/google" class="google-btn">
+            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Entrar com Google
+          </a>
+          <div class="separator">ou</div>
+          <div class="erro-msg" id="erro-login"></div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="seuemail@exemplo.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••">
+          </div>
+          <button class="submit-btn" onclick="fazerLogin()">Entrar</button>
+        </div>
+
+        <!-- REGISTO -->
+        <div id="form-registo" class="auth-form">
+          <a href="/auth/google" class="google-btn">
+            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Registar com Google
+          </a>
+          <div class="separator">ou</div>
+          <div class="erro-msg" id="erro-registo"></div>
+          <div class="sucesso-msg" id="sucesso-registo"></div>
+          <div class="form-group">
+            <label>Nome completo *</label>
+            <input type="text" id="reg-nome" placeholder="O seu nome">
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="reg-email" placeholder="seuemail@exemplo.com">
+          </div>
+          <div class="form-group">
+            <label>Telefone</label>
+            <input type="tel" id="reg-telefone" placeholder="9XX XXX XXX">
+          </div>
+          <div class="form-group">
+            <label>Password *</label>
+            <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres">
+          </div>
+          <button class="submit-btn" onclick="fazerRegisto()">Criar conta</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer><p>&copy; 2025 Salão DR Cabeleireiros e Estética. Todos os direitos reservados.</p></footer>
+
+  <script>
+    // Verificar se veio do Google OAuth com token
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('token')) {
+      localStorage.setItem('dr_token', params.get('token'));
+      window.location.href = '/minha-conta.html';
+    }
+    if (params.get('erro') === 'google') {
+      document.getElementById('erro-login').style.display = 'block';
+      document.getElementById('erro-login').textContent = 'Erro ao entrar com Google. Tente novamente.';
+    }
+
+    function trocarTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach((t, i) => t.classList.toggle('active', (i === 0) === (tab === 'login')));
+      document.getElementById('form-login').classList.toggle('active', tab === 'login');
+      document.getElementById('form-registo').classList.toggle('active', tab === 'registo');
+    }
+
+    async function fazerLogin() {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const erroEl = document.getElementById('erro-login');
+      erroEl.style.display = 'none';
+
+      try {
+        const res = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) { erroEl.style.display = 'block'; erroEl.textContent = data.erro; return; }
+        localStorage.setItem('dr_token', data.token);
+        window.location.href = '/minha-conta.html';
+      } catch {
+        erroEl.style.display = 'block';
+        erroEl.textContent = 'Erro de ligação. Tente novamente.';
+      }
+    }
+
+    async function fazerRegisto() {
+      const nome = document.getElementById('reg-nome').value;
+      const email = document.getElementById('reg-email').value;
+      const telefone = document.getElementById('reg-telefone').value;
+      const password = document.getElementById('reg-password').value;
+      const erroEl = document.getElementById('erro-registo');
+      const sucessoEl = document.getElementById('sucesso-registo');
+      erroEl.style.display = 'none'; sucessoEl.style.display = 'none';
+
+      try {
+        const res = await fetch('/auth/registo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome, email, telefone, password })
+        });
+        const data = await res.json();
+        if (!res.ok) { erroEl.style.display = 'block'; erroEl.textContent = data.erro; return; }
+        localStorage.setItem('dr_token', data.token);
+        window.location.href = '/minha-conta.html';
+      } catch {
+        erroEl.style.display = 'block';
+        erroEl.textContent = 'Erro de ligação. Tente novamente.';
+      }
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') { document.getElementById('form-login').classList.contains('active') ? fazerLogin() : fazerRegisto(); } });
+  </script>
+</body>
+</html>
